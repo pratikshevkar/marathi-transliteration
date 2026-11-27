@@ -1,8 +1,17 @@
-
-const API_URL = "http://localhost:5000/api/transliterate";
+const API_URL = "https://marathi.pratikcloud.in/api/transliterate";
 
 chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
   if (message.type !== "TRANSLITERATE") {
+    return;
+  }
+
+  const text = message.text;
+
+  if (typeof text !== "string" || !text.trim()) {
+    sendResponse({
+      success: false,
+      error: "Please provide valid text."
+    });
     return;
   }
 
@@ -11,7 +20,7 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
     headers: {
       "Content-Type": "application/json"
     },
-    body: JSON.stringify({ text: message.text })
+    body: JSON.stringify({ text: text.trim() })
   })
     .then(async (response) => {
       const data = await response.json();
@@ -26,9 +35,11 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
       });
     })
     .catch((error) => {
+      console.error("Transliteration API error:", error);
+
       sendResponse({
         success: false,
-        error: error.message
+        error: error.message || "Unable to connect to the server."
       });
     });
 

@@ -1,0 +1,42 @@
+
+name: Build Chrome Extension
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "chrome-extension/**"
+      - ".github/workflows/extension.yml"
+  workflow_dispatch:
+
+jobs:
+  build-extension:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Validate manifest
+        run: |
+          python -m json.tool chrome-extension/manifest.json > /dev/null
+          test -f chrome-extension/background.js
+          test -f chrome-extension/popup.js
+          test -f chrome-extension/content.js
+          test -f chrome-extension/popup.html
+          echo "Extension validation successful"
+
+      - name: Package extension
+        run: |
+          VERSION=$(python -c "import json; print(json.load(open('chrome-extension/manifest.json'))['version'])")
+          cd chrome-extension
+          zip -r "../Marathi-Transliterator-v${VERSION}.zip" . \
+            -x "*.DS_Store" "*Thumbs.db"
+
+      - name: Upload extension package
+        uses: actions/upload-artifact@v4
+        with:
+          name: Marathi-Transliterator
+          path: Marathi-Transliterator-v*.zip
+          retention-days: 30

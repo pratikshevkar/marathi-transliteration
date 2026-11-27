@@ -1,12 +1,11 @@
-
 {
   "manifest_version": 3,
   "name": "Marathi Transliterator",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Type Marathi using English letters and convert it into Devanagari.",
   "permissions": ["storage"],
   "host_permissions": [
-    "http://localhost:5000/*"
+    "https://marathi.pratikcloud.in/*"
   ],
   "background": {
     "service_worker": "background.js"
@@ -16,9 +15,9 @@
     "default_title": "Marathi Transliterator"
   },
   "options_ui": {
-  "page": "options.html",
-  "open_in_tab": true
-},
+    "page": "options.html",
+    "open_in_tab": true
+  },
   "content_scripts": [
     {
       "matches": ["<all_urls>"],

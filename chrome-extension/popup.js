@@ -1,6 +1,3 @@
-
-const API_URL = "http://localhost:5000/api/transliterate";
-
 const inputText = document.getElementById("inputText");
 const convertBtn = document.getElementById("convertBtn");
 const status = document.getElementById("status");
@@ -20,28 +17,25 @@ async function transliterate() {
     results.innerHTML = "";
 
     try {
-        const response = await fetch(API_URL, {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify({ text })
+        const response = await chrome.runtime.sendMessage({
+            type: "TRANSLITERATE",
+            text: text
         });
 
-        const data = await response.json();
-
-        if (!response.ok) {
-            throw new Error(data.error || "API request failed");
+        if (!response || !response.success) {
+            throw new Error(response?.error || "API request failed");
         }
 
-        if (!data.suggestions?.length) {
+        const suggestions = response.suggestions || [];
+
+        if (!suggestions.length) {
             status.textContent = "No suggestions found.";
             return;
         }
 
         status.textContent = "Choose your preferred spelling:";
 
-        data.suggestions.forEach((word, index) => {
+        suggestions.forEach((word) => {
             const button = document.createElement("button");
 
             button.className = "suggestion";
@@ -68,7 +62,6 @@ async function transliterate() {
     }
 }
 
-// Settings button
 const settingsBtn = document.getElementById("settingsBtn");
 
 if (settingsBtn) {
@@ -77,5 +70,4 @@ if (settingsBtn) {
     });
 }
 
-// Transliterate button
 convertBtn.addEventListener("click", transliterate);
