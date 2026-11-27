@@ -1,0 +1,46 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Marathi Transliterator Settings</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <main class="container">
+    <h1>मराठी लिप्यंतरण</h1>
+    <p class="subtitle">Extension Settings</p>
+
+    <section class="setting">
+      <div>
+        <h2>Automatic Transliteration</h2>
+        <p>Show Marathi suggestions while typing on websites.</p>
+      </div>
+      <label class="switch">
+        <input type="checkbox" id="autoToggle">
+        <span class="slider"></span>
+      </label>
+    </section>
+
+    <section class="setting">
+      <div>
+        <h2>Suggestion Delay</h2>
+        <p>Time to wait after typing before requesting suggestions.</p>
+      </div>
+      <select id="delaySelect">
+        <option value="250">250 ms — Fast</option>
+        <option value="450">450 ms — Balanced</option>
+        <option value="700">700 ms — Relaxed</option>
+        <option value="1000">1000 ms — Slow</option>
+      </select>
+    </section>
+
+    <p id="status"></p>
+
+    <footer>Designed for Kurumkar Transports</footer>
+  </main>
+
+  <script src="options.js"></script>
+</body>
+</html>

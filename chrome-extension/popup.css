@@ -1,0 +1,193 @@
+
+/* =================================
+   GLOBAL STYLES
+================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    width: 300px;
+    margin: 0;
+    padding: 0;
+    background: #ffffff;
+    color: #1e293b;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+}
+
+.container {
+    padding: 18px;
+}
+
+/* =================================
+   HEADER
+================================= */
+
+header {
+    margin-bottom: 20px;
+}
+
+header h1 {
+    margin: 0 0 8px;
+    color: #176b50;
+    font-size: 25px;
+    font-weight: 700;
+    text-align: center;
+}
+
+header p {
+    margin: 0;
+    color: #64748b;
+    font-size: 13px;
+    text-align: center;
+}
+
+/* =================================
+   MAIN CONTENT
+================================= */
+
+main label {
+    display: block;
+    margin-bottom: 8px;
+    color: #334155;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+textarea {
+    display: block;
+    width: 100%;
+    min-height: 85px;
+    padding: 12px;
+    resize: vertical;
+
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    outline: none;
+
+    background: #ffffff;
+    color: #1e293b;
+    font-family: inherit;
+    font-size: 14px;
+}
+
+textarea:focus {
+    border-color: #176b50;
+    box-shadow: 0 0 0 3px rgba(23, 107, 80, 0.12);
+}
+
+/* =================================
+   BUTTONS
+================================= */
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+    transition: background 0.2s, border-color 0.2s;
+}
+
+#convertBtn {
+    width: 100%;
+    margin-top: 12px;
+    padding: 11px;
+
+    border: none;
+    border-radius: 8px;
+
+    background: #176b50;
+    color: #ffffff;
+
+    font-size: 14px;
+    font-weight: 600;
+}
+
+#convertBtn:hover {
+    background: #12543e;
+}
+
+#convertBtn:disabled {
+    background: #94a3b8;
+    cursor: not-allowed;
+}
+
+/* =================================
+   SUGGESTIONS
+================================= */
+
+#results {
+    margin-top: 10px;
+}
+
+.suggestion {
+    display: block;
+    width: 100%;
+    margin: 7px 0;
+    padding: 11px;
+
+    border: 1px solid #dce2e9;
+    border-radius: 8px;
+
+    background: #ffffff;
+    color: #176b50;
+
+    text-align: left;
+    font-size: 17px;
+}
+
+.suggestion:hover {
+    background: #eaf5ef;
+    border-color: #176b50;
+}
+
+/* =================================
+   STATUS
+================================= */
+
+#status {
+    margin-top: 12px;
+    color: #64748b;
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+
+/* =================================
+   SETTINGS BUTTON
+================================= */
+
+#settingsBtn {
+    display: block;
+    width: 100%;
+    margin-top: 12px;
+    padding: 10px;
+
+    border: 1px solid #dce2e9;
+    border-radius: 8px;
+
+    background: #f8fafc;
+    color: #176b50;
+
+    font-size: 13px;
+    font-weight: 600;
+}
+
+#settingsBtn:hover {
+    background: #eaf5ef;
+    border-color: #176b50;
+}
+
+/* =================================
+   FOOTER
+================================= */
+
+footer {
+    margin-top: 20px;
+    padding-top: 12px;
+
+    border-top: 1px solid #e2e8f0;
+
+    color: #94a3b8;
+    font-size: 11px;
+    text-align: center;
+}

@@ -1,0 +1,37 @@
+# Python
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+*.so
+.pytest_cache/
+.mypy_cache/
+
+# Fairseq local checkout and generated build files
+fairseq-src/
+
+# AI model files
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.h5
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Node dependencies and builds (any directory)
+node_modules/
+dist/
+build/
+
+# Editors and operating systems
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
