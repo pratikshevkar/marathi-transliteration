@@ -196,19 +196,38 @@ function positionPanel(field) {
     if (!field?.isConnected) return;
 
     const rect = anchorRect || field.getBoundingClientRect();
-    const panelHeight = panel.offsetHeight || 150;
+    const gap = 6;
+    const screenPadding = 8;
 
-    // Keep the panel aligned with the input.
+    // Keep the panel within the horizontal screen boundaries.
+    const panelWidth = panel.offsetWidth || 260;
+
     panel.style.left = `${Math.max(
-        5,
-        Math.min(rect.left, window.innerWidth - 270)
+        screenPadding,
+        Math.min(rect.left, window.innerWidth - panelWidth - screenPadding)
     )}px`;
 
-    // Always position suggestions above the input/cursor.
-    const above = rect.top - panelHeight - 6;
+    const availableAbove = rect.top - gap - screenPadding;
+    const availableBelow = window.innerHeight - rect.bottom - gap - screenPadding;
 
-    panel.style.top = `${Math.max(5, above)}px`;
+    if (availableAbove >= 100) {
+        // Prefer suggestions above the text field.
+        panel.style.maxHeight = `${Math.min(220, availableAbove)}px`;
+
+        const panelHeight = panel.offsetHeight;
+
+        panel.style.top = `${rect.top - panelHeight - gap}px`;
+    } else {
+        // If there isn't enough room above, use the space below.
+        panel.style.maxHeight = `${Math.max(
+            80,
+            Math.min(220, availableBelow)
+        )}px`;
+
+        panel.style.top = `${rect.bottom + gap}px`;
+    }
 }
+
 
 
   // ==========================================

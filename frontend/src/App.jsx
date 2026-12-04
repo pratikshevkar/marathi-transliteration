@@ -19,7 +19,7 @@ function App() {
 
     try {
       const response = await fetch(
-        "http://localhost:5000/api/transliterate",
+        "https://marathi.pratikcloud.in/api/transliterate",
         {
           method: "POST",
           headers: {

@@ -153,3 +153,173 @@ footer {
   }
 }
 
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Inter, system-ui, sans-serif;
+  background: #f5f7fa;
+  color: #172033;
+}
+
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.header {
+  text-align: center;
+  padding: 55px 20px 35px;
+}
+
+.header h1 {
+  font-size: 36px;
+  margin: 0 0 10px;
+  color: #174b3a;
+}
+
+.header p {
+  color: #687386;
+}
+
+.container {
+  width: min(650px, 92%);
+  margin: 20px auto;
+  padding: 28px;
+  background: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 8px 35px #0000000a;
+}
+
+.input-section label,
+.selected-result label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 12px;
+  color: #172033;
+}
+
+textarea {
+  width: 100%;
+  padding: 16px;
+  font: inherit;
+  font-size: 17px;
+  color: #172033;
+  background: #ffffff;
+  border: 1px solid #dce2e9;
+  border-radius: 10px;
+  resize: vertical;
+  outline: none;
+}
+
+textarea:focus {
+  border-color: #16845f;
+}
+
+button {
+  cursor: pointer;
+  font: inherit;
+}
+
+.input-section > button,
+.selected-result button {
+  width: 100%;
+  margin-top: 16px;
+  padding: 13px;
+  border: none;
+  border-radius: 9px;
+  background: #176b50;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.results {
+  margin-top: 30px;
+}
+
+.results h2 {
+  font-size: 19px;
+  color: #174b3a;
+  margin-bottom: 12px;
+}
+
+.suggestion {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 15px;
+  margin: 9px 0;
+  background: #ffffff;
+  color: #176b50;
+  border: 1px solid #e1e6ec;
+  border-radius: 9px;
+  text-align: left;
+}
+
+.suggestion span:first-child {
+  font-size: 21px;
+  color: #174b3a;
+}
+
+.suggestion span:last-child {
+  font-size: 13px;
+  color: #16845f;
+  white-space: nowrap;
+}
+
+.suggestion:hover {
+  background: #f0faf5;
+  border-color: #16845f;
+}
+
+.suggestion.selected {
+  border: 2px solid #16845f;
+  background: #f0faf5;
+  color: #174b3a;
+}
+
+.selected-result {
+  margin-top: 25px;
+}
+
+.selected-result div {
+  font-size: 25px;
+  color: #174b3a;
+  padding: 15px;
+  background: #f1f6f3;
+  border-radius: 9px;
+}
+
+.error {
+  color: #c62828;
+  margin-top: 15px;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  margin-top: auto;
+  color: #7c8795;
+  font-size: 13px;
+}
+
+@media (max-width: 500px) {
+  .header h1 {
+    font-size: 28px;
+  }
+
+  .container {
+    padding: 20px;
+  }
+}
