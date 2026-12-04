@@ -191,25 +191,24 @@
   // 6. POSITION PANEL
   // ==========================================
 
-  function positionPanel(field) {
+
+function positionPanel(field) {
     if (!field?.isConnected) return;
 
     const rect = anchorRect || field.getBoundingClientRect();
+    const panelHeight = panel.offsetHeight || 150;
 
-    panel.style.left =
-      `${Math.max(
+    // Keep the panel aligned with the input.
+    panel.style.left = `${Math.max(
         5,
         Math.min(rect.left, window.innerWidth - 270)
-      )}px`;
+    )}px`;
 
-    const panelHeight = panel.offsetHeight || 150;
-    const below = rect.bottom + 6;
+    // Always position suggestions above the input/cursor.
+    const above = rect.top - panelHeight - 6;
 
-    panel.style.top =
-      below + panelHeight > window.innerHeight
-        ? `${Math.max(5, rect.top - panelHeight - 6)}px`
-        : `${below}px`;
-  }
+    panel.style.top = `${Math.max(5, above)}px`;
+}
 
 
   // ==========================================
